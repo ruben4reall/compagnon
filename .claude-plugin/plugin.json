@@ -1,0 +1,26 @@
+{
+  "name": "compagnon",
+  "version": "1.0.0",
+  "description": "A tiny companion above your message. It acts out what Claude is doing, in more than 80,000 pixel animations, and shows your progress, context, cache and plan.",
+  "author": { "name": "Ruben Catalao", "url": "https://github.com/ruben4reall" },
+  "homepage": "https://github.com/ruben4reall/compagnon",
+  "repository": "https://github.com/ruben4reall/compagnon",
+  "license": "MIT",
+  "keywords": ["mod", "pixel-art", "animation", "context", "usage", "prompt"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "The words in the bar. Auto follows the language you set in Claude Code.",
+      "options": ["auto", "english", "french"],
+      "default": "auto"
+    },
+    "glossary": {
+      "type": "string",
+      "title": "Glossary files",
+      "description": "Text files with names and words Refine should spell right, separated by commas. Example: ~/notes/glossary.md",
+      "default": ""
+    }
+  }
+}

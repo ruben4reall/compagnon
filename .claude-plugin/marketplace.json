@@ -1,0 +1,11 @@
+{
+  "name": "compagnon",
+  "owner": { "name": "Ruben Catalao" },
+  "plugins": [
+    {
+      "name": "compagnon",
+      "source": "./",
+      "description": "A tiny companion above your message: more than 80,000 pixel animations that follow what Claude is doing."
+    }
+  ]
+}
