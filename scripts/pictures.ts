@@ -246,8 +246,51 @@ const FACES: Partial<Record<Task, string>> = {
   undo: 'Rewinds the film',
 }
 
+// ---------------------------------------------------------------------------
+// The banner: one task after the other, next to the name.
+
+const ACTS: { label: string; scene: Scene; hat?: string }[] = [
+  { label: 'list', scene: named('list', 'Ticks off a checklist'), hat: 'graduate' },
+  { label: 'search', scene: named('search', 'Sweeps with a metal detector'), hat: 'straw' },
+  { label: 'fix', scene: named('fix', 'Repairs a car'), hat: 'cap' },
+  { label: 'build', scene: named('build', 'Forges at the anvil'), hat: 'viking' },
+  { label: 'test', scene: named('test', 'Waits for the green light'), hat: 'hardhat' },
+  { label: 'ship', scene: named('ship', 'Sends off a cargo ship'), hat: 'beanie' },
+]
+
+function banner(theme: Theme, name: string) {
+  const picture = new Picture(theme)
+  const scale = 12
+  const [x, ground] = [148, 338]
+  const total = ACTS.length * 3
+
+  picture.add(
+    `<rect width="1600" height="480" rx="56" fill="${name === 'dark' ? '#0B0B0C' : theme.band}"/>`,
+    `<path d="M${x} ${ground + 1}h${WIDTH * scale}" stroke="${theme.line}" stroke-width="2"/>`,
+    picture.text('Compagnon', 664, 226, { size: 116, weight: 600 }),
+    picture.text('Claude Code at work, acted out in pixels.', 670, 296, { size: 38, weight: 600 }),
+    picture.text('More than 80,000 animations that follow the task.', 670, 346, { size: 26, color: theme.dim }),
+  )
+  ACTS.forEach(({ label, scene, hat }, i) => {
+    const at = (n: number) => `${((n / ACTS.length) * 100).toFixed(2)}%`
+    picture.film(
+      `@keyframes a${i}{0%{opacity:${i === 0 ? 1 : 0}}${i === 0 ? '' : `${at(i)}{opacity:1}`}${i === ACTS.length - 1 ? '' : `${at(i + 1)}{opacity:0}`}}.a${i}{opacity:${i === 2 ? 1 : 0};animation:a${i} ${total}s steps(1,end) infinite}`,
+    )
+    picture.add(
+      `<g class="a${i}">${picture.scene(scene, x, ground - HEIGHT * scale, scale, hat)}${picture.text(label, x, ground + 42, { size: 26, color: theme.dim })}</g>`,
+    )
+  })
+  picture.save(
+    `banner-${name}`,
+    1600,
+    480,
+    'Compagnon: Claude Code at work, acted out in pixels',
+  )
+}
+
 for (const [name, theme] of Object.entries(THEMES)) {
   bar(theme, name)
+  banner(theme, name)
   grid(
     theme,
     `tasks-${name}`,
